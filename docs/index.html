@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rivalgrid live demo</title>
+<meta name="description" content="Competitor feature matrix with pricing plans, evidence confidence, parity and gap analysis, segment fit, and roadmap implications.">
+<style>
+  :root{
+    --ink:#141b2e; --muted:#55617a; --card:#ffffff; --line:#e2e7f2;
+    --violet:#6d28d9; --blue:#2563eb; --teal:#0d9488; --rose:#e11d48; --amber:#d97706;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f4f6fb;line-height:1.55}
+  a{color:var(--blue)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+  .hero{background:linear-gradient(125deg,#1e1b4b 0%,#6d28d9 45%,#2563eb 75%,#0d9488 110%);color:#fff;padding:3.2rem 1.25rem 4.6rem;position:relative;overflow:hidden}
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.35}
+  .hero::before{width:340px;height:340px;background:#f59e0b;top:-150px;right:-70px}
+  .hero::after{width:260px;height:260px;background:#2dd4bf;bottom:-140px;left:12%}
+  .wrap{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+  .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:700;opacity:.85;margin:0}
+  h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:.35rem 0 .5rem;line-height:1.05}
+  .lede{font-size:clamp(1rem,2.4vw,1.22rem);max-width:44rem;margin:0;opacity:.94}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:-3rem auto 0;position:relative;z-index:2;padding:0 1.25rem;max-width:1080px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;box-shadow:0 14px 34px rgba(20,27,46,.12)}
+  .stat b{display:block;font-size:1.65rem;line-height:1.1}
+  .stat span{color:var(--muted);font-size:.88rem}
+  main{max-width:1080px;margin:0 auto;padding:1.6rem 1.25rem 3rem}
+  h2{font-size:1.45rem;margin:2.2rem 0 .4rem}
+  .sub{color:var(--muted);margin:.1rem 0 1rem;max-width:46rem}
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+  .filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem .95rem;font:inherit;font-size:.92rem;cursor:pointer}
+  .filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .table-scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 26px rgba(20,27,46,.07)}
+  table{border-collapse:collapse;width:100%;min-width:760px}
+  th,td{padding:.62rem .8rem;text-align:left;border-bottom:1px solid var(--line);font-size:.94rem;vertical-align:middle}
+  thead th{background:#eef1fa;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+  tbody tr:last-child td{border-bottom:none}
+  .feat{font-weight:650}
+  .cat{color:var(--muted);font-size:.85rem;display:block;font-weight:400}
+  .pill{display:inline-block;border-radius:999px;padding:.12rem .6rem;font-size:.8rem;font-weight:700;white-space:nowrap}
+  .full{background:#dcfce7;color:#166534}.partial{background:#fef3c7;color:#92400e}
+  .addon{background:#e0e7ff;color:#3730a3}.missing{background:#ffe4e6;color:#9f1239}
+  .unknown{background:#e5e7eb;color:#374151}
+  .cls-critical{color:var(--rose);font-weight:800}.cls-gap{color:var(--amber);font-weight:700}
+  .cls-differentiator{color:var(--teal);font-weight:800}.cls-whitespace{color:var(--violet);font-weight:700}
+  .cls-parity{color:var(--muted);font-weight:600}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.05rem 1.15rem;box-shadow:0 10px 26px rgba(20,27,46,.07)}
+  .card h3{margin:.1rem 0 .35rem;font-size:1.05rem}
+  .card p{margin:.25rem 0;color:var(--muted);font-size:.94rem}
+  .bar{height:10px;background:#e8ecf6;border-radius:999px;overflow:hidden;margin:.55rem 0 .3rem}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--rose),var(--amber));width:0;transition:width 1s ease}
+  .bar.teal i{background:linear-gradient(90deg,var(--teal),var(--blue))}
+  .tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:.14rem .5rem;background:#eef1fa;color:var(--ink)}
+  .tag.now{background:#ffe4e6;color:#9f1239}.tag.next{background:#fef3c7;color:#92400e}.tag.win{background:#ccfbf1;color:#115e59}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;counter-reset:step}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
+  .step::before{counter-increment:step;content:counter(step);display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;font-weight:800;margin-bottom:.5rem}
+  .step h3{margin:.2rem 0 .3rem;font-size:1rem}.step p{margin:0;color:var(--muted);font-size:.93rem}
+  footer{border-top:1px solid var(--line);padding:1.4rem 1.25rem 2.4rem;color:var(--muted);text-align:center;font-size:.92rem}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Competitor feature matrix</p>
+    <h1>rivalgrid</h1>
+    <p class="lede">Loopboard against four rivals across 16 features, with pricing plans, evidence confidence, parity and gap calls, segment fit, and the roadmap moves that follow. Sample market, verified run.</p>
+  </div>
+</header>
+
+<section class="stats" aria-label="Headline numbers">
+  <div class="stat"><b>52.3%</b><span>Loopboard verified coverage, leader Taskly at 65.1%</span></div>
+  <div class="stat"><b>2</b><span>critical gaps: SSO SAML and workflow automations</span></div>
+  <div class="stat"><b>2</b><span>unique differentiators nobody else ships in full</span></div>
+  <div class="stat"><b>$9 vs $11</b><span>entry price against rival median, 18.2% below</span></div>
+  <div class="stat"><b>72.8%</b><span>small team fit, first of five in that segment</span></div>
+</section>
+
+<main>
+  <h2>Feature matrix</h2>
+  <p class="sub">Every cell carries a status and an evidence confidence in the dataset. Verified coverage multiplies status value by confidence, so an unchecked claim cannot carry a positioning argument. Filter by the call rivalgrid makes for Loopboard.</p>
+  <div class="filters" role="group" aria-label="Filter features by class">
+    <button type="button" data-filter="all" aria-pressed="true">All features</button>
+    <button type="button" data-filter="critical" aria-pressed="false">Critical gaps</button>
+    <button type="button" data-filter="gap" aria-pressed="false">Gaps</button>
+    <button type="button" data-filter="differentiator" aria-pressed="false">Differentiators</button>
+    <button type="button" data-filter="whitespace" aria-pressed="false">Whitespace</button>
+    <button type="button" data-filter="parity" aria-pressed="false">Parity</button>
+  </div>
+  <p class="sr" aria-live="polite" id="filter-status"></p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th scope="col">Feature</th><th scope="col">Loopboard</th><th scope="col">Taskly</th><th scope="col">Planora</th><th scope="col">Worknest</th><th scope="col">Flowbase</th><th scope="col">Call</th></tr>
+      </thead>
+      <tbody id="matrix"></tbody>
+    </table>
+  </div>
+
+  <h2>Gaps by priority</h2>
+  <p class="sub">Priority blends importance, the distance to the best rival, how many rivals already ship it, segment demand, and how solid the rival evidence is.</p>
+  <div class="cards" id="gaps"></div>
+
+  <h2>Segment fit</h2>
+  <p class="sub">The same matrix reads differently per segment. Loopboard wins small teams on offline mobile and focus mode, and trails badly in enterprise where SSO, approvals, and audit depth decide deals.</p>
+  <div class="cards">
+    <article class="card"><span class="tag win">Winner</span><h3>Small teams</h3><div class="bar teal"><i data-w="72.8"></i></div><p>Loopboard 72.8%, rank 1 of 5. Offline mobile and focus mode carry this segment.</p></article>
+    <article class="card"><span class="tag next">Rank 4</span><h3>Mid-market</h3><div class="bar"><i data-w="60.5"></i></div><p>Loopboard 60.5%, leader Taskly, gap 13.1 points. Automations and dashboards decide here.</p></article>
+    <article class="card"><span class="tag now">Rank 5</span><h3>Enterprise</h3><div class="bar"><i data-w="53.6"></i></div><p>Loopboard 53.6%, leader Taskly, gap 24.1 points. SSO SAML is table stakes and missing.</p></article>
+  </div>
+
+  <h2>Roadmap implications</h2>
+  <p class="sub">Now, Next, and Later come from gap priority and class. Add-on heavy gaps route to partner or integrate instead of build.</p>
+  <div class="cards">
+    <article class="card"><span class="tag now">Now / Build</span><h3>SSO SAML</h3><p>Priority 81.5, effort 5. Missing at home while three rivals ship it in full. Enterprise deals stall here first.</p></article>
+    <article class="card"><span class="tag now">Now / Build</span><h3>Workflow automations</h3><p>Priority 44.7, effort 8. Partial at home, full at every rival. The clearest table stakes gap after SSO.</p></article>
+    <article class="card"><span class="tag win">Now / Market and defend</span><h3>Offline mobile</h3><p>Full at home, partial or missing everywhere else. Put it in comparisons before a rival closes it.</p></article>
+    <article class="card"><span class="tag next">Next / Explore</span><h3>Resource forecasting</h3><p>Whitespace. Nobody ships it in full and importance is 4 of 5. Validate demand before rivals claim the space.</p></article>
+  </div>
+
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><h3>Record evidence</h3><p>One cell per product and feature: status, confidence, source, and the date observed. Missing cells read as unknown, never as missing.</p></div>
+    <div class="step"><h3>Score coverage</h3><p>Raw coverage weights importance. Verified coverage discounts each cell by evidence confidence. Pricing position and value index sit beside both.</p></div>
+    <div class="step"><h3>Call parity and gaps</h3><p>Differentiator, parity, gap, critical gap, whitespace, or unknown, each with the rival evidence behind the call.</p></div>
+    <div class="step"><h3>Plan the roadmap</h3><p>Gaps rank by priority per effort, segment fit shows where each gap hurts, and stale or low confidence evidence joins a verify queue.</p></div>
+  </div>
+</main>
+
+<footer>
+  rivalgrid, competitor feature matrix in Rust, standard library only.
+  <a href="https://github.com/mekala27-45/rivalgrid">Repository</a>
+</footer>
+
+<script>
+"use strict";
+const ROWS = [
+  ["Kanban boards","Collaboration",["full","full","full","full","full"],"parity"],
+  ["Real-time co-editing","Collaboration",["full","missing","full","partial","partial"],"parity"],
+  ["Guest access","Collaboration",["partial","partial","full","partial","full"],"gap"],
+  ["Focus mode","Collaboration",["full","partial","missing","missing","partial"],"differentiator"],
+  ["Workflow automations","Automation",["partial","full","full","full","full"],"critical"],
+  ["Approval flows","Automation",["missing","partial","partial","full","missing"],"gap"],
+  ["Custom dashboards","Reporting",["partial","partial","partial","full","missing"],"gap"],
+  ["Scheduled exports","Reporting",["full","full","partial","full","partial"],"parity"],
+  ["Resource forecasting","Reporting",["missing","partial","missing","partial","missing"],"whitespace"],
+  ["Time tracking","Reporting",["missing","missing","full","missing","partial"],"gap"],
+  ["SSO SAML","Security",["missing","full","full","full","addon"],"critical"],
+  ["Audit log","Security",["partial","full","missing","partial","partial"],"gap"],
+  ["Role permissions","Security",["full","full","full","partial","full"],"parity"],
+  ["Chat integration","Integrations",["full","full","full","partial","full"],"parity"],
+  ["API access","Integrations",["partial","full","partial","partial","partial"],"gap"],
+  ["Offline mobile","Mobile",["full","partial","missing","partial","missing"],"differentiator"]
+];
+const LABELS = {full:"full",partial:"partial",addon:"add-on",missing:"missing",unknown:"unknown"};
+const CALLS = {critical:"critical gap",gap:"gap",differentiator:"differentiator",whitespace:"whitespace",parity:"parity"};
+const tbody = document.getElementById("matrix");
+function render(filter){
+  tbody.innerHTML = "";
+  let shown = 0;
+  for (const [name, category, statuses, cls] of ROWS){
+    if (filter !== "all" && cls !== filter) continue;
+    shown += 1;
+    const tr = document.createElement("tr");
+    const head = document.createElement("td");
+    head.innerHTML = "";
+    const strong = document.createElement("span");
+    strong.className = "feat"; strong.textContent = name;
+    const cat = document.createElement("span");
+    cat.className = "cat"; cat.textContent = category;
+    head.append(strong, cat);
+    tr.appendChild(head);
+    for (const status of statuses){
+      const td = document.createElement("td");
+      const pill = document.createElement("span");
+      pill.className = "pill " + status;
+      pill.textContent = LABELS[status];
+      td.appendChild(pill);
+      tr.appendChild(td);
+    }
+    const call = document.createElement("td");
+    call.className = "cls-" + cls;
+    call.textContent = CALLS[cls];
+    tr.appendChild(call);
+    tbody.appendChild(tr);
+  }
+  document.getElementById("filter-status").textContent = shown + " features shown";
+}
+render("all");
+for (const button of document.querySelectorAll(".filters button")){
+  button.addEventListener("click", () => {
+    for (const other of document.querySelectorAll(".filters button")){
+      other.setAttribute("aria-pressed", other === button ? "true" : "false");
+    }
+    render(button.dataset.filter);
+  });
+}
+const GAPS = [
+  ["SSO SAML", 81.5, "critical gap, effort 5, 75% of rivals full"],
+  ["Approval flows", 56.8, "gap, effort 5, enterprise demand 95%"],
+  ["Workflow automations", 44.7, "critical gap, effort 8, every rival full"],
+  ["API access", 32.9, "gap, effort 5, home evidence needs a recheck"],
+  ["Custom dashboards", 29.3, "gap, effort 8, mid-market demand 85%"],
+  ["Audit log", 27.1, "gap, effort 5, enterprise demand 95%"]
+];
+const gapHost = document.getElementById("gaps");
+for (const [name, priority, note] of GAPS){
+  const card = document.createElement("article");
+  card.className = "card";
+  const title = document.createElement("h3");
+  title.textContent = name + " · " + priority.toFixed(1);
+  const bar = document.createElement("div");
+  bar.className = "bar";
+  const fill = document.createElement("i");
+  fill.dataset.w = String(priority);
+  bar.appendChild(fill);
+  const text = document.createElement("p");
+  text.textContent = note;
+  card.append(title, bar, text);
+  gapHost.appendChild(card);
+}
+requestAnimationFrame(() => {
+  for (const fill of document.querySelectorAll(".bar i")){
+    fill.style.width = fill.dataset.w + "%";
+  }
+});
+</script>
+</body>
+</html>

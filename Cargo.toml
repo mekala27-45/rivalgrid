@@ -1,0 +1,13 @@
+[package]
+name = "rivalgrid"
+version = "0.1.0"
+edition = "2021"
+description = "Competitor feature matrix in Rust with pricing plans, evidence confidence, parity and gap analysis, segment fit, and roadmap implications."
+license = "MIT"
+readme = "README.md"
+
+# No external crates on purpose: parsing, scoring, and report rendering
+# are built on the standard library so builds stay reproducible offline.
+
+[profile.release]
+opt-level = 3
