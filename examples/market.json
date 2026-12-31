@@ -1,0 +1,949 @@
+{
+  "as_of": "2026-12-15",
+  "segments": [
+    {
+      "name": "Small teams",
+      "weight": 1
+    },
+    {
+      "name": "Mid-market",
+      "weight": 2
+    },
+    {
+      "name": "Enterprise",
+      "weight": 3
+    }
+  ],
+  "products": [
+    {
+      "name": "Loopboard",
+      "home": true,
+      "positioning": "Calm project boards for small and mid size teams",
+      "plans": [
+        {
+          "name": "Starter",
+          "monthly": 9,
+          "annual_monthly": 7
+        },
+        {
+          "name": "Growth",
+          "monthly": 19,
+          "annual_monthly": 15
+        },
+        {
+          "name": "Business",
+          "monthly": 39,
+          "annual_monthly": 31
+        }
+      ]
+    },
+    {
+      "name": "Taskly",
+      "home": false,
+      "positioning": "Task lists with deep automations",
+      "plans": [
+        {
+          "name": "Basic",
+          "monthly": 12,
+          "annual_monthly": 10
+        },
+        {
+          "name": "Pro",
+          "monthly": 24,
+          "annual_monthly": 20
+        },
+        {
+          "name": "Enterprise",
+          "monthly": 49,
+          "annual_monthly": 39
+        }
+      ]
+    },
+    {
+      "name": "Planora",
+      "home": false,
+      "positioning": "Planning boards at a low entry price",
+      "plans": [
+        {
+          "name": "Start",
+          "monthly": 8,
+          "annual_monthly": 6
+        },
+        {
+          "name": "Team",
+          "monthly": 18,
+          "annual_monthly": 14
+        },
+        {
+          "name": "Scale",
+          "monthly": 45,
+          "annual_monthly": 36
+        }
+      ]
+    },
+    {
+      "name": "Worknest",
+      "home": false,
+      "positioning": "Enterprise work management suite",
+      "plans": [
+        {
+          "name": "Team",
+          "monthly": 15,
+          "annual_monthly": 12
+        },
+        {
+          "name": "Business",
+          "monthly": 29,
+          "annual_monthly": 23
+        },
+        {
+          "name": "Enterprise",
+          "monthly": 59,
+          "annual_monthly": 47
+        }
+      ]
+    },
+    {
+      "name": "Flowbase",
+      "home": false,
+      "positioning": "Workflow first project tracking",
+      "plans": [
+        {
+          "name": "Lite",
+          "monthly": 10,
+          "annual_monthly": 8
+        },
+        {
+          "name": "Flow",
+          "monthly": 21,
+          "annual_monthly": 17
+        },
+        {
+          "name": "Command",
+          "monthly": 42,
+          "annual_monthly": 34
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "name": "Kanban boards",
+      "category": "Collaboration",
+      "importance": 5,
+      "effort": 5,
+      "demand": {
+        "Small teams": 0.9,
+        "Mid-market": 0.9,
+        "Enterprise": 0.7
+      }
+    },
+    {
+      "name": "Real-time co-editing",
+      "category": "Collaboration",
+      "importance": 4,
+      "effort": 8,
+      "demand": {
+        "Small teams": 0.8,
+        "Mid-market": 0.8,
+        "Enterprise": 0.6
+      }
+    },
+    {
+      "name": "Guest access",
+      "category": "Collaboration",
+      "importance": 3,
+      "effort": 3,
+      "demand": {
+        "Small teams": 0.7,
+        "Mid-market": 0.6,
+        "Enterprise": 0.4
+      }
+    },
+    {
+      "name": "Focus mode",
+      "category": "Collaboration",
+      "importance": 3,
+      "effort": 3,
+      "demand": {
+        "Small teams": 0.8,
+        "Mid-market": 0.5,
+        "Enterprise": 0.3
+      }
+    },
+    {
+      "name": "Workflow automations",
+      "category": "Automation",
+      "importance": 5,
+      "effort": 8,
+      "demand": {
+        "Small teams": 0.7,
+        "Mid-market": 0.95,
+        "Enterprise": 0.9
+      }
+    },
+    {
+      "name": "Approval flows",
+      "category": "Automation",
+      "importance": 4,
+      "effort": 5,
+      "demand": {
+        "Small teams": 0.3,
+        "Mid-market": 0.7,
+        "Enterprise": 0.95
+      }
+    },
+    {
+      "name": "Custom dashboards",
+      "category": "Reporting",
+      "importance": 4,
+      "effort": 8,
+      "demand": {
+        "Small teams": 0.5,
+        "Mid-market": 0.85,
+        "Enterprise": 0.9
+      }
+    },
+    {
+      "name": "Scheduled exports",
+      "category": "Reporting",
+      "importance": 3,
+      "effort": 3,
+      "demand": {
+        "Small teams": 0.4,
+        "Mid-market": 0.7,
+        "Enterprise": 0.8
+      }
+    },
+    {
+      "name": "Resource forecasting",
+      "category": "Reporting",
+      "importance": 4,
+      "effort": 13,
+      "demand": {
+        "Small teams": 0.3,
+        "Mid-market": 0.8,
+        "Enterprise": 0.9
+      }
+    },
+    {
+      "name": "Time tracking",
+      "category": "Reporting",
+      "importance": 2,
+      "effort": 5,
+      "demand": {
+        "Small teams": 0.6,
+        "Mid-market": 0.4,
+        "Enterprise": 0.2
+      }
+    },
+    {
+      "name": "SSO SAML",
+      "category": "Security",
+      "importance": 5,
+      "effort": 5,
+      "demand": {
+        "Small teams": 0.1,
+        "Mid-market": 0.6,
+        "Enterprise": 1.0
+      }
+    },
+    {
+      "name": "Audit log",
+      "category": "Security",
+      "importance": 4,
+      "effort": 5,
+      "demand": {
+        "Small teams": 0.1,
+        "Mid-market": 0.55,
+        "Enterprise": 0.95
+      }
+    },
+    {
+      "name": "Role permissions",
+      "category": "Security",
+      "importance": 4,
+      "effort": 3,
+      "demand": {
+        "Small teams": 0.4,
+        "Mid-market": 0.8,
+        "Enterprise": 0.95
+      }
+    },
+    {
+      "name": "Chat integration",
+      "category": "Integrations",
+      "importance": 3,
+      "effort": 2,
+      "demand": {
+        "Small teams": 0.8,
+        "Mid-market": 0.7,
+        "Enterprise": 0.5
+      }
+    },
+    {
+      "name": "API access",
+      "category": "Integrations",
+      "importance": 4,
+      "effort": 5,
+      "demand": {
+        "Small teams": 0.3,
+        "Mid-market": 0.7,
+        "Enterprise": 0.9
+      }
+    },
+    {
+      "name": "Offline mobile",
+      "category": "Mobile",
+      "importance": 4,
+      "effort": 13,
+      "demand": {
+        "Small teams": 0.85,
+        "Mid-market": 0.6,
+        "Enterprise": 0.4
+      }
+    }
+  ],
+  "cells": [
+    {
+      "product": "Loopboard",
+      "feature": "Kanban boards",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-11-03"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Kanban boards",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-12-04"
+    },
+    {
+      "product": "Planora",
+      "feature": "Kanban boards",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-11-05"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Kanban boards",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-12-06"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Kanban boards",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-11-07"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "Real-time co-editing",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-12-06"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Real-time co-editing",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-11-07"
+    },
+    {
+      "product": "Planora",
+      "feature": "Real-time co-editing",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-12-08"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Real-time co-editing",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-11-09"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Real-time co-editing",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-12-10"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "Guest access",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-11-09"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Guest access",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-12-10"
+    },
+    {
+      "product": "Planora",
+      "feature": "Guest access",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-11-11"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Guest access",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-12-12"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Guest access",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-11-13"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "Focus mode",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-12-12"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Focus mode",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-11-13"
+    },
+    {
+      "product": "Planora",
+      "feature": "Focus mode",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-12-14"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Focus mode",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-11-15"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Focus mode",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-12-16"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "Workflow automations",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-11-15"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Workflow automations",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-12-16"
+    },
+    {
+      "product": "Planora",
+      "feature": "Workflow automations",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-11-17"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Workflow automations",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-12-18"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Workflow automations",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-11-19"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "Approval flows",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-12-18"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Approval flows",
+      "status": "partial",
+      "confidence": 0.95,
+      "source": "help center",
+      "observed": "2026-12-10"
+    },
+    {
+      "product": "Planora",
+      "feature": "Approval flows",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-12-20"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Approval flows",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-11-21"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Approval flows",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-12-22"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "Custom dashboards",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-11-21"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Custom dashboards",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-12-22"
+    },
+    {
+      "product": "Planora",
+      "feature": "Custom dashboards",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-11-23"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Custom dashboards",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-12-24"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Custom dashboards",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-11-25"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "Scheduled exports",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-12-24"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Scheduled exports",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-11-25"
+    },
+    {
+      "product": "Planora",
+      "feature": "Scheduled exports",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-12-26"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Scheduled exports",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-11-03"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Scheduled exports",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-12-04"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "Resource forecasting",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-11-03"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Resource forecasting",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-12-04"
+    },
+    {
+      "product": "Planora",
+      "feature": "Resource forecasting",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-11-05"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Resource forecasting",
+      "status": "partial",
+      "confidence": 0.5,
+      "source": "conference talk",
+      "observed": "2025-05-18"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Resource forecasting",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-11-07"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "Time tracking",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-12-06"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Time tracking",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-11-07"
+    },
+    {
+      "product": "Planora",
+      "feature": "Time tracking",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-12-08"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Time tracking",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-11-09"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Time tracking",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-12-10"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "SSO SAML",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-11-09"
+    },
+    {
+      "product": "Taskly",
+      "feature": "SSO SAML",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-12-10"
+    },
+    {
+      "product": "Planora",
+      "feature": "SSO SAML",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-11-11"
+    },
+    {
+      "product": "Worknest",
+      "feature": "SSO SAML",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-12-12"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "SSO SAML",
+      "status": "addon",
+      "confidence": 0.45,
+      "source": "review site",
+      "observed": "2025-06-01"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "Audit log",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-12-12"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Audit log",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-11-13"
+    },
+    {
+      "product": "Planora",
+      "feature": "Audit log",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-12-14"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Audit log",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-11-15"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Audit log",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-12-16"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "Role permissions",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-11-15"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Role permissions",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-12-16"
+    },
+    {
+      "product": "Planora",
+      "feature": "Role permissions",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-11-17"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Role permissions",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-12-18"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Role permissions",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-11-19"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "Chat integration",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-12-18"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Chat integration",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-11-19"
+    },
+    {
+      "product": "Planora",
+      "feature": "Chat integration",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-12-20"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Chat integration",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-11-21"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Chat integration",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-12-22"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "API access",
+      "status": "partial",
+      "confidence": 0.55,
+      "source": "internal note",
+      "observed": "2026-12-01"
+    },
+    {
+      "product": "Taskly",
+      "feature": "API access",
+      "status": "full",
+      "confidence": 0.9,
+      "source": "pricing page",
+      "observed": "2026-12-22"
+    },
+    {
+      "product": "Planora",
+      "feature": "API access",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-11-23"
+    },
+    {
+      "product": "Worknest",
+      "feature": "API access",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "changelog",
+      "observed": "2026-12-24"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "API access",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-11-25"
+    },
+    {
+      "product": "Loopboard",
+      "feature": "Offline mobile",
+      "status": "full",
+      "confidence": 0.95,
+      "source": "changelog",
+      "observed": "2026-12-05"
+    },
+    {
+      "product": "Taskly",
+      "feature": "Offline mobile",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "help center",
+      "observed": "2026-11-25"
+    },
+    {
+      "product": "Planora",
+      "feature": "Offline mobile",
+      "status": "missing",
+      "confidence": 0.5,
+      "source": "review site",
+      "observed": "2026-10-02"
+    },
+    {
+      "product": "Worknest",
+      "feature": "Offline mobile",
+      "status": "partial",
+      "confidence": 0.9,
+      "source": "product tour",
+      "observed": "2026-11-03"
+    },
+    {
+      "product": "Flowbase",
+      "feature": "Offline mobile",
+      "status": "missing",
+      "confidence": 0.9,
+      "source": "sales call note",
+      "observed": "2026-12-04"
+    }
+  ]
+}
